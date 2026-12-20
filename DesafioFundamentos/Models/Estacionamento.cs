@@ -16,6 +16,7 @@ namespace DesafioFundamentos.Models
         {
             Console.WriteLine("Digite a placa do veículo para estacionar:");
             string placa = Console.ReadLine();
+
             //Armazena em maiúsculas
             veiculos.Add(placa.ToUpper());
 
@@ -26,12 +27,16 @@ namespace DesafioFundamentos.Models
         {
             Console.WriteLine("Digite a placa do veículo para remover:");
 
+            //Pedir para o usuário digitar a placa
             string placa = Console.ReadLine().ToUpper();
-            veiculos.Remove(placa);
-            Console.WriteLine($"Veículo {placa} removido com sucesso!");
 
             // Verifica se o veículo existe
             if (veiculos.Any(x => x.ToUpper() == placa.ToUpper()))
+
+            // Remove veículo
+            veiculos.Remove(placa);
+
+            Console.WriteLine($"Veículo {placa} removido com sucesso!");
             {
                 Console.WriteLine("Digite a quantidade de horas que o veículo permaneceu estacionado:");
 
@@ -40,16 +45,23 @@ namespace DesafioFundamentos.Models
 
                 // Ler quantidade de horas
 
-                int horas = int.Parse(Console.ReadLine?());
+                int horas = int.Parse(Console.ReadLine());
 
                 // Calcular valor total
 
                 decimal valorTotal = precoInicial + (precoPorHora * horas);
 
-                // TODO: Remover a placa digitada da lista de veículos
-                // *IMPLEMENTE AQUI*
+                Console.WriteLine($"Valor cobrado: R$ {valorTotal: F2}");
+            {
+                else
+            }
+                Console.WriteLine($"Veículo {placa} não encontrado no estacionamento!");
 
-                Console.WriteLine($"O veículo {placa} foi removido e o preço total foi de: R$ {valorTotal}");
+                // Remover o veículo da lista
+                veiculos.Remove(placa.ToUpper());
+
+                //Exibir resultado
+                Console.WriteLine($"O veículo {placa} foi removido e o preço total foi de: R$ {valorTotal:F2}");
             }
             else
             {
