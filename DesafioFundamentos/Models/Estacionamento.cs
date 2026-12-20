@@ -14,9 +14,12 @@ namespace DesafioFundamentos.Models
 
         public void AdicionarVeiculo()
         {
-            // TODO: Pedir para o usuário digitar uma placa (ReadLine) e adicionar na lista "veiculos"
-            // *IMPLEMENTE AQUI*
             Console.WriteLine("Digite a placa do veículo para estacionar:");
+            string placa = Console.ReadLine();
+            //Armazena em maiúsculas
+            veiculos.Add(placa.ToUpper());
+
+            Console.WriteLine($"Veículo {placa} cadastrado com sucesso!");
         }
 
         public void RemoverVeiculo()
